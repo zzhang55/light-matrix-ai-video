@@ -1,0 +1,213 @@
+{
+  "gallery_template_id": "store_atmosphere_offer",
+  "gallery_template_version_id": "store_atmosphere_offer_v1",
+  "version_number": 1,
+  "version_status": "published",
+  "format_version": 2,
+  "title": "15秒门店氛围与项目卖点",
+  "summary": "用门店外观、室内氛围和项目细节完成一条无真人的15秒到店视频。",
+  "publication": {
+    "immutable": true,
+    "external_dependencies": [],
+    "rights_status": "project_owned_or_authorized"
+  },
+  "duration_seconds": 15,
+  "aspect_ratio": "9:16",
+  "generation_mode": "single_task",
+  "content_mode": "boss_talk",
+  "presenter_mode": "none",
+  "slots": [
+    {
+      "slot_id": "store_name",
+      "slot_type": "text",
+      "label": "门店名称",
+      "required": true,
+      "source": "confirmed_input",
+      "max_chars": 12
+    },
+    {
+      "slot_id": "city",
+      "slot_type": "text",
+      "label": "所在城市",
+      "required": true,
+      "source": "confirmed_input",
+      "max_chars": 10
+    },
+    {
+      "slot_id": "project_name",
+      "slot_type": "text",
+      "label": "项目名称",
+      "required": true,
+      "source": "confirmed_input",
+      "max_chars": 14
+    },
+    {
+      "slot_id": "project_selling_point",
+      "slot_type": "text",
+      "label": "项目卖点",
+      "required": true,
+      "source": "confirmed_input",
+      "max_chars": 20
+    },
+    {
+      "slot_id": "cta_text",
+      "slot_type": "text",
+      "label": "结尾行动引导",
+      "required": true,
+      "source": "confirmed_input",
+      "max_chars": 12
+    },
+    {
+      "slot_id": "storefront_scene",
+      "slot_type": "scene",
+      "label": "门店外观图",
+      "purpose": "建立真实门店与到店入口",
+      "required": true,
+      "count": 1,
+      "used_by_visual_beats": [
+        "storefront_opening"
+      ]
+    },
+    {
+      "slot_id": "interior_scene",
+      "slot_type": "scene",
+      "label": "门店室内氛围图",
+      "purpose": "展示空间氛围并完成门店收尾",
+      "required": true,
+      "count": 1,
+      "used_by_visual_beats": [
+        "interior_atmosphere",
+        "quiet_closing"
+      ]
+    },
+    {
+      "slot_id": "project_product",
+      "slot_type": "product",
+      "label": "项目用品或产品细节图",
+      "purpose": "用真实项目细节承接已确认卖点",
+      "required": true,
+      "count": 1,
+      "used_by_visual_beats": [
+        "project_detail",
+        "quiet_closing"
+      ]
+    }
+  ],
+  "candidate_template": {
+    "title": "{{store_name}}｜{{project_name}}门店氛围",
+    "direction_type": "门店氛围与项目卖点",
+    "direction_instruction": "只使用已确认门店、项目文案和三张素材位，以无真人画面完成15秒连续叙事。",
+    "core_selling_point": "{{project_selling_point}}",
+    "why_this_works": "真实门店空间先建立信任，再由项目用品细节承接卖点。",
+    "target_audience": "正在{{city}}了解本地门店与项目体验的潜在到店顾客"
+  },
+  "dialogue_segments_template": [
+    {
+      "segment_id": "store_intro_voiceover",
+      "speaker_role": "品牌画外音",
+      "visibility": "voice_over",
+      "exact_text": "在{{city}}，走进{{store_name}}，先看看真实环境。",
+      "delivery": "自然、克制、像朋友介绍",
+      "start_at_hint": 0
+    },
+    {
+      "segment_id": "offer_voiceover",
+      "speaker_role": "品牌画外音",
+      "visibility": "voice_over",
+      "exact_text": "{{project_name}}，{{project_selling_point}}。{{cta_text}}",
+      "delivery": "清楚、可信、不夸张",
+      "start_at_hint": 7
+    }
+  ],
+  "visual_beats_template": [
+    {
+      "beat_id": "storefront_opening",
+      "start_seconds": 0,
+      "end_seconds": 3,
+      "purpose": "第一秒确认真实门店入口",
+      "visual": "{{store_name}}门店外观与入口，画面不出现真人或人物局部",
+      "primary_action": "镜头从招牌下方缓慢推进到入口，门保持静止",
+      "camera": "竖屏中景，稳定缓推",
+      "dialogue_segment_ids": [
+        "store_intro_voiceover"
+      ],
+      "asset_requirement_ids": [
+        "storefront_scene"
+      ],
+      "sound_continuity": "品牌画外音开始，保留轻微真实环境声，不使用背景音乐"
+    },
+    {
+      "beat_id": "interior_atmosphere",
+      "start_seconds": 3,
+      "end_seconds": 7,
+      "purpose": "建立整洁可信的门店氛围",
+      "visual": "{{store_name}}室内空间与整洁陈设，画面不出现真人或人物局部",
+      "primary_action": "镜头沿空间主轴缓慢横移，依次带出灯光和陈设层次",
+      "camera": "竖屏广角转中景，单方向慢移",
+      "dialogue_segment_ids": [
+        "store_intro_voiceover"
+      ],
+      "asset_requirement_ids": [
+        "interior_scene"
+      ],
+      "sound_continuity": "延续同一画外音，不重复开头台词，仅保留自然环境声"
+    },
+    {
+      "beat_id": "project_detail",
+      "start_seconds": 7,
+      "end_seconds": 11,
+      "purpose": "用真实项目细节承接卖点",
+      "visual": "与{{project_name}}有关的真实用品或产品细节，用具体质感表达{{project_selling_point}}，不出现真人",
+      "primary_action": "镜头从用品整体移动到一个清晰细节，物品形状与数量保持稳定",
+      "camera": "竖屏近景转特写，短距离横移",
+      "dialogue_segment_ids": [
+        "offer_voiceover"
+      ],
+      "asset_requirement_ids": [
+        "project_product"
+      ],
+      "sound_continuity": "同一品牌画外音自然进入项目介绍，不使用背景音乐"
+    },
+    {
+      "beat_id": "quiet_closing",
+      "start_seconds": 11,
+      "end_seconds": 15,
+      "purpose": "回到门店与项目关系并完成行动引导",
+      "visual": "回到{{store_name}}室内空间，前景保留{{project_name}}用品细节，画面无真人、无字幕",
+      "primary_action": "镜头轻微拉开后停稳，让空间与用品同时留在画面中直至结束",
+      "camera": "竖屏中景，缓慢拉开后固定",
+      "dialogue_segment_ids": [
+        "offer_voiceover"
+      ],
+      "asset_requirement_ids": [
+        "interior_scene",
+        "project_product"
+      ],
+      "sound_continuity": "延续同一画外音且不重复项目台词，说完后只保留自然环境声"
+    }
+  ],
+  "selection_guidance": "依次选择一张门店外观图、一张室内氛围图和一张项目用品或产品细节图；样例不需要人物素材。",
+  "cta_slot_id": "cta_text",
+  "audio_policy": {
+    "bgm_mode": "disabled",
+    "voice_reference_mode": "not_consumed",
+    "allow_user_audio_upload": false,
+    "allow_voice_clone": false
+  },
+  "postprocess_policy": {
+    "subtitles": false,
+    "text_overlays": false,
+    "allow_structure_edit": false
+  },
+  "safety": {
+    "requires_confirmed_facts": true,
+    "allow_unverified_claims": false,
+    "requires_owned_or_authorized_assets": true
+  },
+  "risk_notes": [
+    "只使用商家已确认的门店名称、项目名称、卖点和行动引导。",
+    "不补充价格、时长、疗效、资质或其他未确认事实。",
+    "不添加背景音乐，不承诺参考音频或声音复刻。",
+    "所有门店、项目及人物素材必须由项目持有或已获得授权。"
+  ]
+}

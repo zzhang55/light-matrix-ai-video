@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-composition-variables="[
+    {&quot;id&quot;:&quot;storefrontImage&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;门店外观图&quot;,&quot;default&quot;:&quot;assets/default/storefront.png&quot;},
+    {&quot;id&quot;:&quot;storeName&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;门店名称&quot;,&quot;default&quot;:&quot;松隐推拿&quot;,&quot;maxLength&quot;:12},
+    {&quot;id&quot;:&quot;cityLabel&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;城市标签&quot;,&quot;default&quot;:&quot;杭州 · 社区养生&quot;,&quot;maxLength&quot;:14}
+  ]"><head></head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: "PingFang SC";
+          src: local("PingFang SC");
+          font-style: normal;
+          font-weight: 100 900;
+        }
+
+        #scene-storefront-root {
+          color: #283d3b;
+          font-family: "PingFang SC", sans-serif;
+        }
+
+        .storefront-paper {
+          position: absolute;
+          inset: 0;
+          background:
+            repeating-linear-gradient(0deg, rgba(40, 61, 59, 0.028) 0 1px, transparent 1px 7px),
+            #f4f1de;
+        }
+
+        .storefront-glow {
+          position: absolute;
+          top: 30px;
+          right: -190px;
+          width: 620px;
+          height: 620px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(196, 69, 54, 0.34) 0%, rgba(196, 69, 54, 0) 70%);
+          opacity: 0;
+          z-index: 1;
+          will-change: transform, opacity;
+        }
+
+        .storefront-topline {
+          position: absolute;
+          top: 96px;
+          left: 72px;
+          right: 72px;
+          height: 3px;
+          background: #283d3b;
+          transform-origin: 0 50%;
+          z-index: 4;
+        }
+
+        .storefront-kicker,
+        .storefront-counter,
+        .storefront-timecode {
+          position: absolute;
+          z-index: 5;
+          font-family: "JetBrains Mono", monospace;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+        }
+
+        .storefront-kicker {
+          top: 122px;
+          left: 72px;
+          font-size: 23px;
+        }
+
+        .storefront-counter {
+          top: 116px;
+          right: 72px;
+          font-size: 30px;
+        }
+
+        .storefront-window {
+          position: absolute;
+          top: 186px;
+          left: 72px;
+          width: 936px;
+          height: 1248px;
+          overflow: hidden;
+          border: 3px solid #283d3b;
+          border-radius: 20px;
+          background: #edddd4;
+          box-shadow: 10px 12px 0 #283d3b;
+          z-index: 2;
+        }
+
+        .storefront-window img {
+          position: absolute;
+          inset: -2%;
+          width: 104%;
+          height: 104%;
+          object-fit: cover;
+          object-position: 50% 52%;
+          display: block;
+          will-change: transform;
+        }
+
+        .storefront-window::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(180deg, rgba(40, 61, 59, 0) 54%, rgba(40, 61, 59, 0.82) 100%);
+          pointer-events: none;
+        }
+
+        .storefront-city {
+          position: absolute;
+          left: 116px;
+          top: 1190px;
+          max-width: 620px;
+          padding: 13px 22px 12px;
+          border: 3px solid #283d3b;
+          border-radius: 999px;
+          background: #f2cc8f;
+          color: #283d3b;
+          font-size: 27px;
+          font-weight: 700;
+          z-index: 6;
+          will-change: transform, opacity;
+        }
+
+        .storefront-title {
+          position: absolute;
+          left: 112px;
+          right: 112px;
+          top: 1258px;
+          color: #f4f1de;
+          font-size: 92px;
+          line-height: 1.02;
+          font-weight: 700;
+          letter-spacing: -0.04em;
+          z-index: 6;
+          opacity: 0;
+          display: block;
+          will-change: transform;
+        }
+
+        .storefront-caption {
+          position: absolute;
+          left: 72px;
+          right: 72px;
+          top: 1514px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          z-index: 5;
+        }
+
+        .storefront-caption-main {
+          font-size: 40px;
+          font-weight: 700;
+        }
+
+        .storefront-caption-tag {
+          padding: 12px 18px;
+          border: 3px solid #283d3b;
+          background: #edddd4;
+          font-family: "JetBrains Mono", monospace;
+          font-size: 21px;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+        }
+
+        .storefront-footer-line {
+          position: absolute;
+          left: 72px;
+          right: 72px;
+          bottom: 146px;
+          height: 3px;
+          background: #c44536;
+          transform-origin: 0 50%;
+          z-index: 5;
+        }
+
+        .storefront-timecode {
+          left: 72px;
+          bottom: 98px;
+          font-size: 22px;
+        }
+
+        .storefront-note {
+          position: absolute;
+          right: 72px;
+          bottom: 92px;
+          font-size: 24px;
+          font-weight: 700;
+          z-index: 5;
+        }
+
+        .storefront-wipe {
+          position: absolute;
+          inset: 0;
+          background: #c44536;
+          z-index: 20;
+          will-change: transform;
+        }
+      </style>
+
+      <div data-hf-id="hf-dn75" id="scene-storefront-root" data-composition-id="scene-storefront" data-start="0" data-duration="3.4" data-width="1080" data-height="1920" style="position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#f4f1de;">
+        <div data-hf-id="hf-oa40" class="storefront-paper" data-layout-ignore=""></div>
+        <div data-hf-id="hf-h532" id="scene-storefront-glow" class="storefront-glow" data-layout-ignore=""></div>
+        <div data-hf-id="hf-l6mm" id="scene-storefront-topline" class="storefront-topline" data-layout-ignore=""></div>
+        <div data-hf-id="hf-jvzu" class="storefront-kicker">LOCAL WELLNESS / 15S</div>
+        <div data-hf-id="hf-qwjj" class="storefront-counter">01 / 04</div>
+
+        <div data-hf-id="hf-l8ld" class="storefront-window">
+          <img data-hf-id="hf-ohrl" id="scene-storefront-image" data-var-src="storefrontImage" src="assets/default/storefront.png" alt="虚构推拿门店外观">
+        </div>
+
+        <div data-hf-id="hf-2m8t" id="scene-storefront-city" class="storefront-city" data-var-text="cityLabel">杭州 · 社区养生</div>
+        <div data-hf-id="hf-fmm5" id="scene-storefront-title" class="storefront-title" data-var-text="storeName">松隐推拿</div>
+
+        <div data-hf-id="hf-dxtt" class="storefront-caption">
+          <div data-hf-id="hf-mujr" class="storefront-caption-main">先认识这家店</div>
+          <div data-hf-id="hf-z7ja" class="storefront-caption-tag">真实门店</div>
+        </div>
+        <div data-hf-id="hf-wi2e" id="scene-storefront-footer-line" class="storefront-footer-line" data-layout-ignore=""></div>
+        <div data-hf-id="hf-aiv8" class="storefront-timecode">00:00—00:03.4</div>
+        <div data-hf-id="hf-xkmn" class="storefront-note">推拿 · 热敷</div>
+        <div data-hf-id="hf-wx6u" id="scene-storefront-wipe" class="storefront-wipe" data-layout-ignore=""></div>
+      </div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        tl.fromTo(
+          "#scene-storefront-image",
+          { scale: 1 },
+          { scale: 1.055, duration: 3.4, ease: "none" },
+          0,
+        );
+        tl.fromTo(
+          "#scene-storefront-glow",
+          { opacity: 0, scale: 0.84 },
+          { opacity: 0.28, scale: 1, duration: 0.8, ease: "power2.out" },
+          0.05,
+        );
+        tl.fromTo(
+          "#scene-storefront-topline",
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.48, ease: "power3.out" },
+          0.08,
+        );
+        tl.fromTo(
+          "#scene-storefront-city",
+          { x: -46, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.42, ease: "power3.out" },
+          0.22,
+        );
+        tl.set("#scene-storefront-title", { opacity: 1, y: 78 }, 0.34);
+        tl.to(
+          "#scene-storefront-title",
+          { y: 0, duration: 0.2, ease: "power4.out" },
+          0.34,
+        );
+        tl.fromTo(
+          "#scene-storefront-footer-line",
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.64, ease: "power2.out" },
+          0.56,
+        );
+        tl.fromTo(
+          "#scene-storefront-wipe",
+          { x: 1080 },
+          { x: 0, duration: 0.22, ease: "power3.inOut" },
+          3.18,
+        );
+
+        window.__timelines["scene-storefront"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

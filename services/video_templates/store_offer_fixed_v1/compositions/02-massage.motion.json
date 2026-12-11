@@ -1,0 +1,9 @@
+{
+  "duration": 3.6,
+  "assertions": [
+    {"kind": "appearsBy", "selector": "#scene-massage-photo-label", "bySec": 0.7},
+    {"kind": "before", "a": "#scene-massage-photo-label", "b": "#scene-massage-copy"},
+    {"kind": "staysInFrame", "selector": "#scene-massage-window"},
+    {"kind": "keepsMoving", "withinSelector": "#scene-massage-root", "maxStaticSec": 1.6}
+  ]
+}

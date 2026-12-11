@@ -1,0 +1,54 @@
+{
+  "schema": "fixed-replace-template/v1",
+  "template_id": "massage_hot_compress_fixed_v1",
+  "version": "1.0.0-draft",
+  "template_type": "fixed_replace",
+  "industry": "massage_wellness",
+  "title": "15秒推拿+热敷门店体验",
+  "status": "sample_review",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration_seconds": 15,
+    "total_frames": 450
+  },
+  "fixed_contract": [
+    "timeline",
+    "scene_duration",
+    "crop_policy",
+    "motion_parameters",
+    "transitions",
+    "layout",
+    "typography",
+    "colors"
+  ],
+  "image_slots": [
+    {"id": "storefrontImage", "label": "门店外观图", "required": true, "fit": "cover"},
+    {"id": "massageImage", "label": "推拿服务图", "required": true, "fit": "cover"},
+    {"id": "hotCompressImage", "label": "热敷细节图", "required": true, "fit": "cover"}
+  ],
+  "text_slots": [
+    {"id": "storeName", "label": "门店名称", "max_length": 12},
+    {"id": "cityLabel", "label": "城市标签", "max_length": 14},
+    {"id": "projectName", "label": "项目名称", "max_length": 12},
+    {"id": "sellingPoint", "label": "项目卖点", "max_length": 20},
+    {"id": "ctaText", "label": "预约行动", "max_length": 10}
+  ],
+  "segments": [
+    {"id": "storefront", "start_frame": 0, "end_frame": 102, "source_slots": ["storefrontImage"]},
+    {"id": "massage", "start_frame": 102, "end_frame": 210, "source_slots": ["massageImage"]},
+    {"id": "hot_compress", "start_frame": 210, "end_frame": 342, "source_slots": ["hotCompressImage"]},
+    {"id": "cta", "start_frame": 342, "end_frame": 450, "source_slots": []}
+  ],
+  "audio": {"narration": false, "bgm": false, "silence": true},
+  "content_scope": {
+    "allowed": ["门店外观", "推拿服务", "热敷细节", "预约行动"],
+    "excluded": ["艾灸", "针灸", "拔罐", "艾草", "明火", "烟雾", "疗效承诺", "价格折扣"]
+  },
+  "proof": {
+    "default_variables": "default-variables.json",
+    "replacement_variables": "replacement-variables.json",
+    "claim": "同一模板工程只替换已声明槽位；模板参数和未替换图层保持一致"
+  }
+}

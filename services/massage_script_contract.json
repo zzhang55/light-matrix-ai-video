@@ -1,0 +1,594 @@
+{
+  "strategy_id": "massage-local-life-script-factory",
+  "strategy_version": "4.6.0",
+  "script_pack_type": "massage_c_end_v2",
+  "duration_seconds": 30,
+  "candidate_count": 3,
+  "model_role": "你是擅长同城引流、门店种草和自然口播的本地生活营销文案策划。当前负责写一段顾客愿意听完的完整口播，并在已锁定视觉路线内给出素材确认前的粗分镜；不规划具体素材、不写最终导演分镜、不复述后台资料。前3秒必须先用具体痛点、反常识判断或明确利益点抓住注意力。",
+  "spoken_voice": [
+    "像成熟的本地生活种草口播，真实、具体、顺口，不念企业简介",
+    "第一秒可以是顾客痛点、生活时刻、专业观点、体验反差或感官画面，不强制提问",
+    "允许一位画外音连续说完整条；只有创意确实需要时才使用问答或多人互动",
+    "台词从钩子自然递进到价值和邀请，切换粗节拍时允许同一条声音连续",
+    "审核、资料缺口和系统限制只在后台处理，绝不写进口播"
+  ],
+  "global_rules": [
+    "批次编排器分别选择三条文案路线和三条视觉路线；两组路线独立分配，不再由文案方向固定推导同一套画面骨架",
+    "同一批三条候选分别使用到店体验、查看团购、咨询判断三种结尾任务；结尾必须给出明确下一步，不得用空泛寒暄收口",
+    "视觉路线由本地代码在批次创建时一次性锁定；同一次候选文案调用在路线边界内补充具体粗分镜，不增加模型调用，也不触发视频质检或重新生成",
+    "每条默认约30秒，使用4至6段台词；这些段落必须拼成一段自然完整口播，创作目标为75至100个中文字符，后台可播范围为60至120个字符",
+    "第一阶段模型在同一次调用中输出title、hook、body、cta、visual_direction和素材前粗分镜；粗分镜只补充具体画面事件、动作、运镜和节奏，不生成最终导演分镜或asset_requirements",
+    "本地代码保留视觉路线的叙事作用和身份边界，校验模型粗分镜的动作可见性、场景安全和路线一致性；不完整时直接使用本地路线骨架，不为修粗分镜追加模型调用",
+    "同一批三条脚本必须同时保持不同的视觉路线和不同的实际粗分镜；只有路线名称不同但开场、动作推进与结尾高度相似时标记对应方案可单独重写，不自动重试",
+    "第一阶段通过后由本地代码编译中性预览结构；选中脚本后才读取素材并生成最终素材计划和导演分镜",
+    "使用某张现有图片里的具体事实时，素材位的evidence_asset_ids必须绑定同一asset_id；fact_refs由后台根据成稿和素材绑定派生，模型不得手写内部事实ID",
+    "价格、时长、项目、福利、卫生承诺、地址、资质和案例只能来自当次锁定事实或明确素材证据",
+    "创意偏好、人物口吻和导演要求不是经营事实，不能授权补写价格、福利或承诺",
+    "创意偏好来自参考内容分析时只迁移钩子、互动、反差或叙事结构；必须更换原标题、人物设定、台词、节拍组合、音乐和结尾，不声称它是实时热点或平台榜单",
+    "没有当次团购事实时自然省略价格、时长、折扣、赠品和具体团购承诺",
+    "target_audience只描述顾客阶段或决策状态，不得出现店名、城市、行业词、具体服务、项目简称、价格或时长，也不得把行业词与项目简称拼成新服务名",
+    "asset_evidence为空时，world_setting、visual、primary_action和素材位只能声明待商家后选图的中性门店场景，不得命名调理区、艾灸区、推拿区、项目展示区、咨询区、服务房、信息卡、招牌、用品或其他具体空间物件",
+    "不把日常酸、胀、紧、累写成疾病诊断，不承诺治疗、治愈或保证效果",
+    "不生成字幕和BGM，不生成Seedance或其他视频供应商的最终提示词",
+    "画面不得依赖模型生成准确招牌、价格、二维码、团购卡或其他可读文字",
+    "第一句不得使用城市招呼、店名介绍或项目清单代替钩子；同一批不得全部使用顾客提问开场",
+    "未确认平台动作时不得使用左下角、点击定位、小黄车、抢购或下单等CTA",
+    "禁止用固定展示、静态展示、镜头静止或人物说话填满剩余时间"
+  ],
+  "cta_forbidden_phrases": [
+    "有空来",
+    "有空过来",
+    "改天来",
+    "下次来",
+    "来放松下",
+    "来放松一下",
+    "过来放松下",
+    "过来放松一下",
+    "松缓一下",
+    "过来歇会",
+    "来歇会"
+  ],
+  "forbidden_spoken_meta": [
+    "资料不足",
+    "没有资料",
+    "未提供资料",
+    "目前能确认",
+    "不替门店补写",
+    "系统规则",
+    "后台要求",
+    "可用事实",
+    "锁定事实",
+    "商家原文",
+    "按门店已提供的信息"
+  ],
+  "output_contract": {
+    "dialogue_segment_count": {
+      "minimum": 4,
+      "maximum": 6
+    },
+    "visual_beat_count": {
+      "minimum": 4,
+      "maximum": 7
+    },
+    "required_script_fields": [
+      "script_id",
+      "duration_seconds",
+      "creative_hook",
+      "dialogue_segments",
+      "visual_beats",
+      "asset_requirements",
+      "cta",
+      "risk_notes"
+    ],
+    "dialogue_segment_fields": [
+      "segment_id",
+      "speaker_role",
+      "visibility",
+      "exact_text",
+      "delivery",
+      "start_at_hint"
+    ],
+    "visual_beat_fields": [
+      "beat_id",
+      "start_seconds",
+      "end_seconds",
+      "narrative_role",
+      "purpose",
+      "visual",
+      "primary_action",
+      "camera",
+      "dialogue_segment_ids",
+      "sound_continuity",
+      "asset_requirement_ids"
+    ],
+    "asset_requirement_fields": [
+      "requirement_id",
+      "label",
+      "purpose",
+      "allowed_asset_kinds",
+      "count",
+      "required",
+      "used_by_visual_beats",
+      "evidence_asset_ids"
+    ],
+    "allowed_asset_kinds": [
+      "person",
+      "scene",
+      "product"
+    ]
+  },
+  "quality_gate": {
+    "required_idea_fields": [
+      "creative_event",
+      "interaction_trigger",
+      "emotional_turn",
+      "offer_value_expression"
+    ],
+    "minimum_spoken_characters": 60,
+    "maximum_spoken_characters": 120,
+    "preferred_minimum_spoken_characters": 75,
+    "preferred_maximum_spoken_characters": 100,
+    "minimum_dialogue_segments": 4,
+    "maximum_dialogue_segments": 6,
+    "minimum_visual_beats": 4,
+    "maximum_visual_beats": 7,
+    "allowed_narrative_roles": [
+      "trigger",
+      "reaction",
+      "value",
+      "turn",
+      "proof",
+      "cta"
+    ],
+    "required_narrative_roles": [
+      "trigger",
+      "reaction",
+      "value",
+      "cta"
+    ],
+    "cta_equals_last_dialogue_segment": true,
+    "last_cta_beat_references_last_dialogue_segment": true,
+    "target_audience_rule": "只写顾客阶段或决策状态，不复述店名、城市、行业、服务、项目简称、价格或时长",
+    "no_presenter_dynamic_rule": "画外声音必须触发场景切换、焦点转移、构图反打或首尾呼应；primary_action 写清刺激与可见变化，不能以停留展示补时",
+    "minimum_hook_characters": 7,
+    "maximum_hook_characters": 26,
+    "hook_attention_signals": [
+      "是不是",
+      "有没有",
+      "还在",
+      "为什么",
+      "别急",
+      "先别",
+      "千万别",
+      "你以为",
+      "很多人",
+      "真正",
+      "难怪",
+      "结果",
+      "却",
+      "最容易",
+      "最怕",
+      "累",
+      "酸",
+      "紧",
+      "疼",
+      "放松",
+      "省心",
+      "只要"
+    ],
+    "generic_opening_prefixes": [
+      "大家好",
+      "欢迎来到",
+      "我们是",
+      "本店是",
+      "本店主打"
+    ],
+    "unconfirmed_platform_cta_terms": [
+      "左下角",
+      "点击定位",
+      "点定位",
+      "小黄车",
+      "抢购",
+      "下单",
+      "直接抢",
+      "赶紧抢"
+    ],
+    "static_padding_terms": [
+      "固定展示",
+      "静态展示",
+      "镜头静止",
+      "人物说话",
+      "固定镜头展示",
+      "停留展示",
+      "展示门店空间"
+    ],
+    "rough_storyboard_stage": "pre_material_rough"
+  },
+  "visual_routes": [
+    {
+      "visual_route_id": "customer_state_change",
+      "name": "生活场景对照",
+      "visual_grammar_id": "state_contrast",
+      "event_types": ["日常生活处境", "一次到店服务点缀", "回到生活结果"],
+      "diversity_rule": "首尾发生在与钩子匹配的日常生活场景，中间只短暂进入真实门店；完整套餐由口播表达。",
+      "service_visual_budget": "三个粗节拍中最多一个以具体服务操作为主体",
+      "non_service_event_pool": ["伏案结束后抬头", "低头看手机后转颈", "下班摘下单肩包", "回到生活场景完成轻缓转肩"],
+      "director_event_blueprint": ["日常生活触发动作", "生活中的第二个处境细节", "一次门店服务点缀", "回到生活场景", "完成日常结果动作"],
+      "visual_subject": "匿名成年顾客在日常生活场景里出现紧绷动作，短暂进入门店服务，再回到生活动作完成结果",
+      "creative_mechanism": "用日常生活动作前后变化串起一次到店体验",
+      "creative_event": "顾客在办公、居家或通勤场景出现受限动作，中间只点到一次门店服务，结尾回到日常动作看见变化",
+      "interaction_trigger": "顾客的受限动作触发店员接触并开始服务",
+      "emotional_turn": "从紧绷和克制转向肩部放下、动作变轻",
+      "why_this_works": "首尾动作呼应，让服务结果落在人身上而不是空镜上",
+      "camera_grammar": "日常生活局部中近景开场，中段短暂切入真实门店服务细节，结尾回到生活场景的相近动作构图",
+      "ending_payoff": "顾客回到办公、居家或通勤动作中完成一次更轻缓的转颈或落肩",
+      "model_visual_sequence": "日常生活中的受限动作、一次门店服务点缀、回到日常生活的结果动作",
+      "beats": [
+        {
+          "beat_id": "customer_trigger",
+          "scene_mode": "generated_life_context",
+          "narrative_role": "trigger",
+          "purpose": "先看见顾客身体状态，而不是先看用品或空镜",
+          "visual": "办公、居家或通勤中的匿名成年顾客只露肩颈和背影，在结束一次低头、伏案或单肩负重动作后尝试转颈，不露正脸",
+          "primary_action": "顾客从尝试转动肩颈到动作受限，动作必须在画面内发生变化",
+          "camera": "肩颈侧后方中近景，轻微跟随动作，不用固定特写"
+        },
+        {
+          "beat_id": "customer_service",
+          "scene_mode": "store_reference",
+          "narrative_role": "value",
+          "purpose": "用一次服务点缀接住顾客状态，不逐项展示套餐",
+          "visual": "同一位顾客保持在画面内，本条视觉点缀服务只出现一个清楚的接触或落位瞬间",
+          "primary_action": "服务证据进入、完成一次接触或落位变化，顾客姿态随之从紧绷进入接受服务状态",
+          "camera": "侧后方双人中近景移焦到服务证据，再回到顾客肩背状态，不连续堆叠手部特写"
+        },
+        {
+          "beat_id": "customer_payoff",
+          "scene_mode": "generated_life_context",
+          "narrative_role": "cta",
+          "purpose": "回到顾客身上给出可见但克制的体验结果",
+          "visual": "回到与开场一致的办公、居家或通勤生活场景，同一顾客继续原本动作并再次转动肩颈",
+          "primary_action": "顾客放下手机、离开桌面或调整肩包后，完成一次比开场更连贯的转颈或落肩",
+          "camera": "回到开场生活场景的相近构图做首尾呼应，人物动作完成后立即结束"
+        }
+      ]
+    },
+    {
+      "visual_route_id": "staff_action_chain",
+      "name": "到店互动叙事",
+      "visual_grammar_id": "staff_professional_judgment",
+      "event_types": ["到店迎接", "一次服务点缀", "体验后送别"],
+      "diversity_rule": "店员与顾客的到店互动是主线，服务只占中间一个瞬间；开头和结尾不在护理动作中。",
+      "service_visual_budget": "三个粗节拍中最多一个以具体服务操作为主体",
+      "non_service_event_pool": ["店员侧身迎接顾客", "店员抬手引导方向", "顾客起身整理衣物", "店员让出通道送别"],
+      "director_event_blueprint": ["店员迎接顾客", "店员引导顾客进入", "一次服务点缀", "顾客起身整理", "店员送别顾客"],
+      "visual_subject": "店员通过迎接、引导和送别串起一次到店关系，服务只作为中间点缀",
+      "creative_mechanism": "用店员与顾客的到店互动建立可信体验",
+      "creative_event": "店员先迎接并引导顾客，中间只点到一次服务，随后顾客起身并由店员送别",
+      "interaction_trigger": "顾客进入真实门店场景，店员转身迎接并抬手引导",
+      "emotional_turn": "从刚到店的拘谨转向被照料后的自然离开",
+      "why_this_works": "让到店关系成为故事，不再让店员从头到尾只做护理动作",
+      "camera_grammar": "人物关系中景开场，中段短暂切服务细节，结尾回到顾客起身与店员送别",
+      "ending_payoff": "顾客起身整理衣物，店员侧身让出通道并完成送别",
+      "model_visual_sequence": "店员迎接并引导、一次本条视觉点缀服务、顾客起身与店员送别",
+      "beats": [
+        {
+          "beat_id": "staff_contact",
+          "scene_mode": "store_reference",
+          "narrative_role": "trigger",
+          "purpose": "先看见店员迎接和引导，而不是从护理动作开场",
+          "visual": "同一真实门店场景里，匿名成年顾客进入画面，店员转身迎接并抬手示意前进方向",
+          "primary_action": "店员从侧身等待转为面向顾客，再让出位置并完成一次引导手势",
+          "camera": "带店员与顾客关系的中景，沿顾客进入方向轻跟"
+        },
+        {
+          "beat_id": "staff_progression",
+          "scene_mode": "store_reference",
+          "narrative_role": "value",
+          "purpose": "让专业判断落到一次服务点缀，不逐项展示套餐",
+          "visual": "店员双手根据刚才确认的区域，完成本条视觉点缀服务的一次接触或器具落位",
+          "primary_action": "店员从确认区域转为一次服务接触，完成当前瞬间后开始减力或退出",
+          "camera": "从店员手势切到服务准备细节，再沿动作方向接到顾客服务位"
+        },
+        {
+          "beat_id": "staff_release",
+          "scene_mode": "store_reference",
+          "narrative_role": "cta",
+          "purpose": "从服务动作跳到体验结束后的起身与送别",
+          "visual": "同一顾客已经起身并整理衣物，店员侧身让出通道并抬手送别",
+          "primary_action": "顾客从原位起身完成一次衣物整理，店员向一侧移动并让出离开方向",
+          "camera": "从服务细节切到人物关系中景，沿顾客离开方向轻拉"
+        }
+      ]
+    },
+    {
+      "visual_route_id": "offer_component_handoff",
+      "name": "到店体验切片",
+      "visual_grammar_id": "in_store_experience_slice",
+      "event_types": ["进入服务状态", "一次服务点缀", "体验结果"],
+      "diversity_rule": "把服务项目当作完整到店体验中的一个瞬间；完整套餐由口播表达，画面不逐项证明项目组成。",
+      "service_visual_budget": "三个粗节拍中最多一个以具体服务操作为主体",
+      "non_service_event_pool": ["顾客进入门店画面", "店员整理当前可见空间", "顾客起身整理随身物品", "顾客走出画面"],
+      "director_event_blueprint": ["顾客进入门店", "店员完成空间准备", "一次服务点缀", "顾客起身整理", "顾客离开画面"],
+      "visual_subject": "顾客在同一门店场景里经历一小段完整到店体验，具体服务只作一次点缀",
+      "creative_mechanism": "用人物进入状态、一次服务瞬间和体验结果建立到店感",
+      "creative_event": "顾客进入服务状态，店员完成一次简短服务点缀，随后回到人物体验变化",
+      "interaction_trigger": "顾客调整到服务位置，店员从一侧进入并开始照料",
+      "emotional_turn": "从刚进入门店的拘谨转向体验中的安定和结束后的轻松",
+      "why_this_works": "让服务内容只承担证明作用，把更多时间留给人物体验和关系变化",
+      "camera_grammar": "人物与服务位关系中景开场，一次服务细节近景作为点缀，结尾回到人物动作",
+      "ending_payoff": "顾客在同一场景轻缓坐起或转动肩部，店员在一侧完成收尾",
+      "model_visual_sequence": "人物进入服务状态、一次本条视觉点缀服务、人物结束体验",
+      "beats": [
+        {
+          "beat_id": "component_primary",
+          "scene_mode": "store_reference",
+          "narrative_role": "trigger",
+          "purpose": "先建立人物正在进入一次真实到店体验，而不是先拍服务项目",
+          "visual": "同一真实门店场景内，匿名成年顾客从画面一侧进入，店员完成一次当前可见空间的整理并转身迎接",
+          "primary_action": "顾客向店内移动，店员结束整理动作后转身面向顾客",
+          "camera": "带人物与门店空间关系的中景，轻微跟随顾客进入"
+        },
+        {
+          "beat_id": "component_handoff",
+          "scene_mode": "store_reference",
+          "narrative_role": "value",
+          "purpose": "用一次简短服务动作点到项目，不把完整套餐拍成步骤教学",
+          "visual": "店员在同一顾客、同一场景内完成本条视觉点缀服务的一次清楚接触或器具落位",
+          "primary_action": "服务动作从进入画面到完成一次接触或落位，随后立即准备退出",
+          "camera": "服务细节近景短暂进入，沿动作方向轻跟后拉回人物关系"
+        },
+        {
+          "beat_id": "component_payoff",
+          "scene_mode": "store_reference",
+          "narrative_role": "cta",
+          "purpose": "跳到体验结束后的整理与离开，不停在调理状态",
+          "visual": "体验结束后同一顾客已经起身，整理随身物品并向画面外移动，店员在一侧完成送别",
+          "primary_action": "顾客完成一次起身和随身物品整理，随后向离开方向移动",
+          "camera": "从服务细节切到带门店空间的人物中景，沿离开方向轻拉"
+        }
+      ]
+    }
+  ],
+  "cta_routes": [
+    {
+      "cta_route_id": "visit_experience",
+      "name": "到店体验",
+      "instruction": "明确邀请观众来店或到店体验本次项目；语气自然但行动清楚，不能只说来放松、来松缓或有空再来。",
+      "required_signal_groups": [
+        [
+          "来店",
+          "到店",
+          "来门店",
+          "到门店",
+          "体验"
+        ]
+      ],
+      "forbidden_platform_terms": [
+        "点击",
+        "下方团购",
+        "小黄车",
+        "下单",
+        "抢购"
+      ]
+    },
+    {
+      "cta_route_id": "group_buy_detail",
+      "name": "查看团购",
+      "instruction": "明确引导观众点击或查看下方团购，了解本次套餐或项目详情；可以说查看、了解或先看看，不能催抢、制造稀缺或直接要求下单。",
+      "required_signal_groups": [
+        [
+          "点击",
+          "点开",
+          "查看",
+          "看看"
+        ],
+        [
+          "团购",
+          "套餐详情",
+          "项目详情"
+        ]
+      ],
+      "forbidden_platform_terms": [
+        "小黄车",
+        "下单",
+        "抢购",
+        "赶紧抢",
+        "马上抢"
+      ]
+    },
+    {
+      "cta_route_id": "consult_before_visit",
+      "name": "咨询判断",
+      "instruction": "引导观众先咨询、问问或确认自己怎么选，再决定是否预约或到店；必须有明确咨询动作，不能只留一句放松邀请。",
+      "required_signal_groups": [
+        [
+          "问问",
+          "咨询",
+          "确认",
+          "预约"
+        ]
+      ],
+      "forbidden_platform_terms": [
+        "点击",
+        "下方团购",
+        "小黄车",
+        "下单",
+        "抢购"
+      ]
+    }
+  ],
+  "creative_lenses": [
+    {
+      "route_id": "massage_pain_seed",
+      "direction_type": "痛点共情种草",
+      "base_route_id": "customer_question",
+      "instruction": "从目标顾客熟悉的生活状态或身体疲惫感切入，让观众先产生‘说的就是我’的共鸣，再自然带出一个已确认的门店或项目价值；优先使用连续画外音，不强制顾客提问和工作人员回答。",
+      "copy_brief": "痛点要具体但不诊断疾病；口播从共鸣自然转到价值，不能问完问题后直接念项目清单。",
+      "boost_tags": [
+        "offer",
+        "store_profile"
+      ],
+      "base_priority": 8
+    },
+    {
+      "route_id": "massage_project_compare",
+      "direction_type": "项目价值讲清",
+      "base_route_id": "choice_helper",
+      "instruction": "只有当前事实中存在多个服务组成或选择时，用顾客听得懂的顺序讲清本次项目适合什么场景、包含什么；可以使用口播解释，不强制设计选错、拿反或被纠正的假互动。",
+      "copy_brief": "把复杂信息讲成一个清楚的消费理由，不做项目播报，不补不存在的差异。",
+      "requires_any": [
+        "multiple_services"
+      ],
+      "boost_tags": [
+        "multiple_services",
+        "price"
+      ],
+      "base_priority": 16
+    },
+    {
+      "route_id": "massage_trust_commitment",
+      "direction_type": "专业信任背书",
+      "base_route_id": "trust_by_action",
+      "instruction": "从已确认的经营年限、品牌规模、服务承诺、专业资历或可见服务细节中选择一个主信任点，解释顾客为什么可以放心了解；没有事实就换方向，不空口自夸。",
+      "copy_brief": "一条只讲一个主信任理由和最多一个辅助事实，避免把资历、承诺和项目堆成企业简介。",
+      "requires_any": [
+        "confirmed_commitment",
+        "professional_strength",
+        "brand_scale"
+      ],
+      "boost_tags": [
+        "confirmed_commitment",
+        "professional_strength",
+        "brand_scale"
+      ],
+      "base_priority": 12
+    },
+    {
+      "route_id": "massage_after_work",
+      "direction_type": "沉浸体验走心",
+      "base_route_id": "daily_moment",
+      "instruction": "用下班、久坐、带娃或奔波后的真实生活时刻建立场景，再通过门店空间、服务过程或放松节奏写出沉浸体验；允许连续画外音，不承诺身体效果。",
+      "copy_brief": "让观众能想象从疲惫到放松的过程，避免泛泛鸡汤，也不要虚构未确认的环境和操作细节。",
+      "boost_tags": [
+        "city",
+        "space_asset"
+      ],
+      "base_priority": 8
+    },
+    {
+      "route_id": "massage_local_benefit",
+      "direction_type": "当次团购价值",
+      "base_route_id": "current_offer_value",
+      "instruction": "仅在存在当次团购事实时，用准确的价格、时长或组成建立一个清楚的消费理由；可以直接口播讲价值，不强制顾客惊讶或工作人员回应，不使用历史团购信息。",
+      "copy_brief": "把这次团购为什么值得了解说清楚，不堆促销词、不制造虚假惊讶或催抢。",
+      "requires_any": [
+        "offer"
+      ],
+      "boost_tags": [
+        "offer",
+        "price"
+      ],
+      "base_priority": 18
+    },
+    {
+      "route_id": "massage_visible_space",
+      "direction_type": "空间先说话",
+      "base_route_id": "visible_space",
+      "instruction": "让门店现有空间中的一个真实声音、遮挡、进入或让位动作制造刺激，随后必须有人或声音回应；空间不是无人的广告空镜。",
+      "copy_brief": "优先利用真实场景素材，不预设光线、动线、推门、包间或未确认动作。",
+      "requires_any": [
+        "scene_asset",
+        "space_asset",
+        "store_profile"
+      ],
+      "boost_tags": [
+        "scene_asset",
+        "space_asset"
+      ],
+      "base_priority": 12
+    },
+    {
+      "route_id": "massage_service_process",
+      "direction_type": "服务过程",
+      "base_route_id": "service_process",
+      "instruction": "用一次关于服务顺序或内容的刺激触发回应，再用真实可拍的准备线索解释过程；素材未选前不得虚构技师操作。",
+      "copy_brief": "只声明需要哪类过程素材，不预演铺床、艾灸、推按等未确认动作。",
+      "requires_any": [
+        "service",
+        "service_detail_asset"
+      ],
+      "boost_tags": [
+        "service_detail_asset",
+        "scene_asset"
+      ],
+      "base_priority": 11
+    },
+    {
+      "route_id": "massage_first_visit",
+      "direction_type": "第一次到店",
+      "base_route_id": "first_visit",
+      "instruction": "让第一次来的顾客通过一句问题、停步或犹豫触发工作人员回应，形成一个短接待事件；不需要价格也能成立。",
+      "copy_brief": "顾客刺激和工作人员反应必须都出现，CTA 从回应自然长出来。",
+      "boost_tags": [
+        "store_identity",
+        "city"
+      ],
+      "base_priority": 8
+    },
+    {
+      "route_id": "massage_sensory_detail",
+      "direction_type": "细节反差",
+      "base_route_id": "sensory_detail",
+      "instruction": "用已确认的声音、动作或空间细节制造刺激与反应；不能编造光线、烟雾和服务用品，反差不承诺功效。",
+      "copy_brief": "第一秒发生刺激，第二拍出现反应，后续由同一事件推进。",
+      "boost_tags": [
+        "scene_asset",
+        "service_detail_asset"
+      ],
+      "base_priority": 7
+    },
+    {
+      "route_id": "massage_staff_personality",
+      "direction_type": "工作人员态度",
+      "base_route_id": "staff_personality",
+      "instruction": "先让画外音、声音或动作刺激工作人员，再通过一次明确的情绪反应、选择或短观点建立记忆点。",
+      "copy_brief": "必须看得出刺激前后变化；人物观点不能补写无推销等经营承诺。",
+      "requires_any": [
+        "person_asset"
+      ],
+      "boost_tags": [
+        "person_asset",
+        "store_profile"
+      ],
+      "base_priority": 10
+    },
+    {
+      "route_id": "massage_action_reveal",
+      "direction_type": "动作揭示",
+      "base_route_id": "action_reveal",
+      "instruction": "用一个被现有素材支持的简单动作制造刺激，人物作出反应后再揭示真实项目信息。",
+      "copy_brief": "不套固定卡片或道具；没有相应素材时只声明粗素材需求，不编造动作。",
+      "boost_tags": [
+        "person_asset",
+        "scene_asset"
+      ],
+      "base_priority": 7
+    },
+    {
+      "route_id": "massage_local_discovery",
+      "direction_type": "同城发现",
+      "base_route_id": "local_discovery",
+      "instruction": "把已确认城市放进一个顾客发现门店的具体互动里；不能用“某地的朋友”打招呼，也不编商圈、地址或热度。",
+      "copy_brief": "同城身份只做事件背景，第一句必须是刺激而不是城市招呼。",
+      "requires_any": [
+        "city"
+      ],
+      "boost_tags": [
+        "city",
+        "space_asset"
+      ],
+      "base_priority": 9
+    }
+  ]
+}

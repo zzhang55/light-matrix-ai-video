@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-composition-variables="[
+    {&quot;id&quot;:&quot;hotCompressImage&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;热敷细节图&quot;,&quot;default&quot;:&quot;assets/default/hot-compress.png&quot;},
+    {&quot;id&quot;:&quot;projectName&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;项目名称&quot;,&quot;default&quot;:&quot;肩颈推拿热敷&quot;,&quot;maxLength&quot;:12},
+    {&quot;id&quot;:&quot;sellingPoint&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;项目卖点&quot;,&quot;default&quot;:&quot;先推拿放松，再温热舒缓&quot;,&quot;maxLength&quot;:20}
+  ]"><head></head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: "PingFang SC";
+          src: local("PingFang SC");
+          font-style: normal;
+          font-weight: 100 900;
+        }
+
+        #scene-hot-compress-root {
+          color: #f4f1de;
+          font-family: "PingFang SC", sans-serif;
+        }
+
+        .hot-compress-ink {
+          position: absolute;
+          inset: 0;
+          background:
+            repeating-linear-gradient(135deg, rgba(244, 241, 222, 0.025) 0 2px, transparent 2px 13px),
+            #283d3b;
+        }
+
+        .hot-compress-topline {
+          position: absolute;
+          top: 96px;
+          left: 72px;
+          right: 72px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          z-index: 7;
+        }
+
+        .hot-compress-kicker {
+          font-family: "JetBrains Mono", monospace;
+          font-size: 24px;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+        }
+
+        .hot-compress-counter {
+          color: #f2cc8f;
+          font-family: "JetBrains Mono", monospace;
+          font-size: 42px;
+          font-weight: 700;
+        }
+
+        .hot-compress-window {
+          position: absolute;
+          top: 186px;
+          left: 72px;
+          width: 936px;
+          height: 1220px;
+          overflow: hidden;
+          border: 3px solid #f4f1de;
+          border-radius: 20px;
+          background: #772e25;
+          box-shadow: 10px 12px 0 #c44536;
+          z-index: 2;
+        }
+
+        .hot-compress-window img {
+          position: absolute;
+          inset: -2%;
+          width: 104%;
+          height: 104%;
+          object-fit: cover;
+          object-position: 50% 48%;
+          display: block;
+          will-change: transform;
+        }
+
+        .hot-compress-window::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(180deg, rgba(40, 61, 59, 0) 50%, rgba(40, 61, 59, 0.88) 100%);
+          pointer-events: none;
+        }
+
+        .hot-compress-stamp {
+          position: absolute;
+          top: 224px;
+          right: 112px;
+          width: 180px;
+          height: 180px;
+          display: grid;
+          place-items: center;
+          border: 3px solid #f4f1de;
+          border-radius: 50%;
+          background: #c44536;
+          color: #f4f1de;
+          font-size: 34px;
+          line-height: 1.05;
+          font-weight: 700;
+          text-align: center;
+          z-index: 7;
+          transform-origin: 50% 50%;
+          will-change: transform, opacity;
+        }
+
+        .hot-compress-copy {
+          position: absolute;
+          left: 112px;
+          right: 112px;
+          top: 1060px;
+          z-index: 7;
+        }
+
+        .hot-compress-project {
+          display: block;
+          max-width: 780px;
+          color: #f4f1de;
+          font-size: 80px;
+          line-height: 1.06;
+          font-weight: 700;
+          letter-spacing: -0.04em;
+          opacity: 0;
+          will-change: transform;
+        }
+
+        .hot-compress-selling {
+          margin-top: 22px;
+          max-width: 780px;
+          color: #f2cc8f;
+          font-size: 38px;
+          line-height: 1.28;
+          font-weight: 700;
+          opacity: 0;
+          will-change: transform;
+        }
+
+        .hot-compress-sweep {
+          position: absolute;
+          top: 186px;
+          left: 40px;
+          width: 180px;
+          height: 1220px;
+          background: linear-gradient(90deg, rgba(242, 204, 143, 0), rgba(242, 204, 143, 0.3), rgba(242, 204, 143, 0));
+          z-index: 6;
+          opacity: 0;
+          pointer-events: none;
+          will-change: transform, opacity;
+        }
+
+        .hot-compress-step {
+          position: absolute;
+          left: 72px;
+          top: 1492px;
+          padding: 14px 22px;
+          border: 3px solid #f4f1de;
+          background: #c44536;
+          color: #f4f1de;
+          font-family: "JetBrains Mono", monospace;
+          font-size: 22px;
+          font-weight: 700;
+          letter-spacing: 0.1em;
+          z-index: 7;
+        }
+
+        .hot-compress-explain {
+          position: absolute;
+          left: 72px;
+          right: 72px;
+          top: 1590px;
+          font-size: 34px;
+          line-height: 1.35;
+          font-weight: 700;
+          z-index: 7;
+        }
+
+        .hot-compress-footer {
+          position: absolute;
+          left: 72px;
+          right: 72px;
+          bottom: 92px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-family: "JetBrains Mono", monospace;
+          font-size: 22px;
+          font-weight: 700;
+          letter-spacing: 0.1em;
+          z-index: 7;
+        }
+
+        .hot-compress-glow {
+          position: absolute;
+          right: -230px;
+          bottom: 80px;
+          width: 720px;
+          height: 720px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(196, 69, 54, 0.42) 0%, rgba(196, 69, 54, 0) 70%);
+          opacity: 0;
+          z-index: 1;
+          will-change: transform, opacity;
+        }
+
+        .hot-compress-cover {
+          position: absolute;
+          inset: 0;
+          background: #f4f1de;
+          z-index: 20;
+          will-change: transform;
+        }
+      </style>
+
+      <div data-hf-id="hf-dwwq" id="scene-hot-compress-root" data-composition-id="scene-hot-compress" data-start="0" data-duration="4.4" data-width="1080" data-height="1920" style="position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#283d3b;">
+        <div data-hf-id="hf-bct4" class="hot-compress-ink" data-layout-ignore=""></div>
+        <div data-hf-id="hf-catu" id="scene-hot-compress-glow" class="hot-compress-glow" data-layout-ignore=""></div>
+
+        <div data-hf-id="hf-dgiq" class="hot-compress-topline">
+          <div data-hf-id="hf-g6fo" class="hot-compress-kicker">WARM DETAIL / HOT COMPRESS</div>
+          <div data-hf-id="hf-uq7f" class="hot-compress-counter">03 / 04</div>
+        </div>
+
+        <div data-hf-id="hf-minb" class="hot-compress-window">
+          <img data-hf-id="hf-ojvz" id="scene-hot-compress-image" data-var-src="hotCompressImage" src="assets/default/hot-compress.png" alt="热敷毛巾或布包细节">
+        </div>
+        <div data-hf-id="hf-peoy" id="scene-hot-compress-sweep" class="hot-compress-sweep" data-layout-ignore=""></div>
+        <div data-hf-id="hf-xbop" id="scene-hot-compress-stamp" class="hot-compress-stamp">温热<br data-hf-id="hf-x5px">收尾</div>
+
+        <div data-hf-id="hf-de64" class="hot-compress-copy">
+          <div data-hf-id="hf-qupy" id="scene-hot-compress-project" class="hot-compress-project" data-var-text="projectName">肩颈推拿热敷</div>
+          <div data-hf-id="hf-bw89" id="scene-hot-compress-selling" class="hot-compress-selling" data-var-text="sellingPoint">先推拿放松，再温热舒缓</div>
+        </div>
+
+        <div data-hf-id="hf-cxvi" class="hot-compress-step">STEP 02 / 热敷细节</div>
+        <div data-hf-id="hf-668u" class="hot-compress-explain">推拿后用温热毛巾或布包收尾，过程简单清楚。</div>
+
+        <div data-hf-id="hf-mbfy" class="hot-compress-footer">
+          <span data-hf-id="hf-ehl0">00:07.0—00:11.4</span>
+          <span data-hf-id="hf-kxkb">温热细节</span>
+        </div>
+        <div data-hf-id="hf-vjju" id="scene-hot-compress-cover" class="hot-compress-cover" data-layout-ignore=""></div>
+      </div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        tl.fromTo(
+          "#scene-hot-compress-image",
+          { scale: 1.04 },
+          { scale: 1, duration: 4.4, ease: "none" },
+          0,
+        );
+        tl.fromTo(
+          "#scene-hot-compress-glow",
+          { opacity: 0, scale: 0.82 },
+          { opacity: 0.32, scale: 1, duration: 0.86, ease: "power2.out" },
+          0.05,
+        );
+        tl.fromTo(
+          "#scene-hot-compress-stamp",
+          { scale: 0, opacity: 0, y: 12 },
+          { scale: 1, opacity: 1, y: 0, duration: 0.52, ease: "power3.out" },
+          0.12,
+        );
+        tl.set("#scene-hot-compress-project", { opacity: 1, y: 78 }, 0.28);
+        tl.to(
+          "#scene-hot-compress-project",
+          { y: 0, duration: 0.2, ease: "power4.out" },
+          0.28,
+        );
+        tl.set("#scene-hot-compress-selling", { opacity: 1, y: 48 }, 0.46);
+        tl.to(
+          "#scene-hot-compress-selling",
+          { y: 0, duration: 0.16, ease: "power4.out" },
+          0.46,
+        );
+        tl.fromTo(
+          "#scene-hot-compress-sweep",
+          { x: -260, opacity: 0 },
+          { x: 1120, opacity: 0.24, duration: 1.1, ease: "none" },
+          0.72,
+        );
+        tl.to(
+          "#scene-hot-compress-sweep",
+          { opacity: 0, duration: 0.16, ease: "power1.in" },
+          1.82,
+        );
+        tl.fromTo(
+          "#scene-hot-compress-cover",
+          { y: 1920 },
+          { y: 0, duration: 0.28, ease: "power3.inOut" },
+          4.12,
+        );
+
+        window.__timelines["scene-hot-compress"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

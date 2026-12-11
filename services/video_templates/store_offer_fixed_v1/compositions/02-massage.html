@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-composition-variables="[
+    {&quot;id&quot;:&quot;massageImage&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;推拿服务图&quot;,&quot;default&quot;:&quot;assets/default/massage.png&quot;},
+    {&quot;id&quot;:&quot;sellingPoint&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;项目卖点&quot;,&quot;default&quot;:&quot;先推拿放松，再温热舒缓&quot;,&quot;maxLength&quot;:20}
+  ]"><head></head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: "PingFang SC";
+          src: local("PingFang SC");
+          font-style: normal;
+          font-weight: 100 900;
+        }
+
+        #scene-massage-root {
+          color: #283d3b;
+          font-family: "PingFang SC", sans-serif;
+        }
+
+        .massage-paper {
+          position: absolute;
+          inset: 0;
+          background:
+            repeating-linear-gradient(90deg, rgba(40, 61, 59, 0.035) 0 1px, transparent 1px 72px),
+            #f4f1de;
+        }
+
+        .massage-index {
+          position: absolute;
+          top: 96px;
+          left: 72px;
+          right: 72px;
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          z-index: 5;
+        }
+
+        .massage-index-label {
+          font-family: "JetBrains Mono", monospace;
+          font-size: 24px;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+        }
+
+        .massage-index-count {
+          color: #c44536;
+          font-family: "JetBrains Mono", monospace;
+          font-size: 42px;
+          font-weight: 700;
+        }
+
+        .massage-window {
+          position: absolute;
+          top: 196px;
+          left: 72px;
+          width: 936px;
+          height: 1150px;
+          overflow: hidden;
+          border: 3px solid #283d3b;
+          border-radius: 20px;
+          background: #edddd4;
+          box-shadow: 10px 12px 0 #283d3b;
+          z-index: 2;
+          will-change: transform;
+        }
+
+        .massage-window img {
+          position: absolute;
+          top: -2%;
+          left: -4%;
+          width: 108%;
+          height: 104%;
+          object-fit: cover;
+          object-position: 50% 42%;
+          display: block;
+          will-change: transform;
+        }
+
+        .massage-photo-label {
+          position: absolute;
+          top: 238px;
+          left: 112px;
+          padding: 14px 22px;
+          border: 3px solid #283d3b;
+          border-radius: 999px;
+          background: #f2cc8f;
+          color: #283d3b;
+          font-size: 28px;
+          font-weight: 700;
+          z-index: 6;
+          transform-origin: 0 50%;
+          will-change: transform, opacity;
+        }
+
+        .massage-hand-note {
+          position: absolute;
+          right: 104px;
+          top: 1120px;
+          padding: 14px 20px;
+          border: 3px solid #f4f1de;
+          background: rgba(40, 61, 59, 0.86);
+          color: #f4f1de;
+          font-size: 25px;
+          font-weight: 700;
+          z-index: 6;
+        }
+
+        .massage-copy-panel {
+          position: absolute;
+          left: 72px;
+          right: 72px;
+          top: 1422px;
+          min-height: 276px;
+          padding: 44px 48px 40px;
+          border: 3px solid #283d3b;
+          border-radius: 20px;
+          background: #edddd4;
+          z-index: 4;
+          will-change: transform, opacity;
+        }
+
+        .massage-copy-kicker {
+          margin-bottom: 22px;
+          color: #c44536;
+          font-family: "JetBrains Mono", monospace;
+          font-size: 22px;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+        }
+
+        .massage-selling-point {
+          max-width: 820px;
+          font-size: 55px;
+          line-height: 1.2;
+          font-weight: 700;
+          letter-spacing: -0.03em;
+        }
+
+        .massage-accent-rule {
+          position: absolute;
+          left: 72px;
+          bottom: 126px;
+          width: 250px;
+          height: 10px;
+          background: #c44536;
+          transform-origin: 0 50%;
+          z-index: 5;
+        }
+
+        .massage-timecode {
+          position: absolute;
+          left: 72px;
+          bottom: 78px;
+          font-family: "JetBrains Mono", monospace;
+          font-size: 22px;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          z-index: 5;
+        }
+
+        .massage-scope {
+          position: absolute;
+          right: 72px;
+          bottom: 72px;
+          font-size: 25px;
+          font-weight: 700;
+          z-index: 5;
+        }
+
+        .massage-glow {
+          position: absolute;
+          left: -250px;
+          bottom: 180px;
+          width: 720px;
+          height: 720px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(242, 204, 143, 0.42) 0%, rgba(242, 204, 143, 0) 70%);
+          opacity: 0;
+          z-index: 1;
+          will-change: transform, opacity;
+        }
+      </style>
+
+      <div data-hf-id="hf-dbgx" id="scene-massage-root" data-composition-id="scene-massage" data-start="0" data-duration="3.6" data-width="1080" data-height="1920" style="position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#f4f1de;">
+        <div data-hf-id="hf-f39x" class="massage-paper" data-layout-ignore=""></div>
+        <div data-hf-id="hf-sy06" id="scene-massage-glow" class="massage-glow" data-layout-ignore=""></div>
+
+        <div data-hf-id="hf-4i7e" class="massage-index">
+          <div data-hf-id="hf-zbtc" class="massage-index-label">SERVICE / MANUAL TUINA</div>
+          <div data-hf-id="hf-cehd" class="massage-index-count">02 / 04</div>
+        </div>
+
+        <div data-hf-id="hf-m8w7" id="scene-massage-window" class="massage-window">
+          <img data-hf-id="hf-4eac" id="scene-massage-image" data-var-src="massageImage" src="assets/default/massage.png" alt="不露脸的推拿服务过程">
+        </div>
+
+        <div data-hf-id="hf-dd18" id="scene-massage-photo-label" class="massage-photo-label">推拿服务</div>
+        <div data-hf-id="hf-85iy" class="massage-hand-note">手法放松</div>
+
+        <div data-hf-id="hf-sdvq" id="scene-massage-copy" class="massage-copy-panel">
+          <div data-hf-id="hf-nb0p" class="massage-copy-kicker">STEP 01 / 先用手法放松</div>
+          <div data-hf-id="hf-1ryp" class="massage-selling-point" data-var-text="sellingPoint">先推拿放松，再温热舒缓</div>
+        </div>
+
+        <div data-hf-id="hf-jikt" id="scene-massage-rule" class="massage-accent-rule" data-layout-ignore=""></div>
+        <div data-hf-id="hf-g03e" class="massage-timecode">00:03.4—00:07.0</div>
+        <div data-hf-id="hf-fsex" class="massage-scope">推拿服务 · 过程展示</div>
+      </div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        tl.fromTo(
+          "#scene-massage-image",
+          { x: 22 },
+          { x: -22, duration: 3.6, ease: "none" },
+          0,
+        );
+        tl.fromTo(
+          "#scene-massage-glow",
+          { opacity: 0, scale: 0.84 },
+          { opacity: 0.3, scale: 1, duration: 0.82, ease: "power2.out" },
+          0.04,
+        );
+        tl.fromTo(
+          "#scene-massage-photo-label",
+          { scale: 0, opacity: 0, y: 10 },
+          { scale: 1, opacity: 1, y: 0, duration: 0.48, ease: "power3.out" },
+          0.12,
+        );
+        tl.fromTo(
+          "#scene-massage-copy",
+          { x: 62, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.52, ease: "power3.out" },
+          0.34,
+        );
+        tl.fromTo(
+          "#scene-massage-rule",
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.62, ease: "power2.out" },
+          0.58,
+        );
+        tl.to(
+          "#scene-massage-window",
+          { y: -12, duration: 0.2, ease: "power2.in" },
+          3.4,
+        );
+
+        window.__timelines["scene-massage"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

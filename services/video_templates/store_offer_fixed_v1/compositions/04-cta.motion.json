@@ -1,0 +1,9 @@
+{
+  "duration": 3.6,
+  "assertions": [
+    {"kind": "appearsBy", "selector": "#scene-cta-ticket", "bySec": 0.7},
+    {"kind": "before", "a": "#scene-cta-store", "b": "#scene-cta-project"},
+    {"kind": "staysInFrame", "selector": "#scene-cta-ticket"},
+    {"kind": "keepsMoving", "withinSelector": "#scene-cta-root", "maxStaticSec": 1.7}
+  ]
+}

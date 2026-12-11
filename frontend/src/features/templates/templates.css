@@ -1,0 +1,240 @@
+.template-gallery-page {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+}
+
+.template-gallery-header {
+  max-width: 720px;
+  margin-bottom: 28px;
+}
+
+.template-gallery-header > span,
+.template-card-copy > small {
+  color: var(--accent-strong);
+  font-size: 10px;
+  font-weight: 760;
+  letter-spacing: .08em;
+}
+
+.template-gallery-header h2 {
+  margin: 8px 0 10px;
+  font-size: 34px;
+  line-height: 1.16;
+}
+
+.template-gallery-header p,
+.template-card-copy p,
+.template-card-note,
+.template-gallery-state p {
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.template-gallery-list {
+  display: grid;
+  gap: 20px;
+}
+
+.template-card {
+  display: grid;
+  grid-template-columns: minmax(240px, 330px) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: 14px;
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-raised);
+}
+
+.template-structure-preview {
+  display: flex;
+  min-height: 430px;
+  margin: 0;
+  padding: 24px;
+  flex-direction: column;
+  color: var(--text-inverse);
+  background: var(--surface-preview);
+}
+
+.template-preview-badge {
+  align-self: flex-start;
+  padding: 6px 9px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.template-preview-frame {
+  display: grid;
+  min-height: 300px;
+  margin: 20px auto 14px;
+  width: min(190px, 100%);
+  flex: 1;
+  grid-template-rows: 3fr 4fr 4fr 4fr;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .04);
+}
+
+.template-preview-beat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 13px;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  font-size: 10px;
+}
+
+.template-preview-beat:first-child {
+  border-top: 0;
+}
+
+.template-preview-beat span {
+  color: rgba(247, 250, 248, .58);
+  font-variant-numeric: tabular-nums;
+}
+
+.template-structure-preview figcaption {
+  color: rgba(247, 250, 248, .58);
+  font-size: 9px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.template-card-copy {
+  display: flex;
+  padding: 30px;
+  flex-direction: column;
+}
+
+.template-card-copy h3 {
+  margin: 8px 0 7px;
+  font-size: 22px;
+}
+
+.template-card-copy > p {
+  max-width: 60ch;
+  margin: 0;
+}
+
+.template-card-meta {
+  display: flex;
+  margin: 18px 0 20px;
+  padding: 0;
+  flex-wrap: wrap;
+  gap: 7px;
+  list-style: none;
+}
+
+.template-card-meta li {
+  padding: 6px 9px;
+  border-radius: 999px;
+  color: var(--text-primary);
+  background: var(--surface-control);
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.template-card-requirements {
+  padding: 17px 0;
+  border-top: 1px solid var(--border-default);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.template-card-requirements b {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.template-card-requirements ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+}
+
+.template-card-requirements li {
+  padding: 10px;
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.template-card-note {
+  margin: 16px 0 18px;
+}
+
+.template-card-copy .btn {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.template-gallery-state {
+  padding: 34px;
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  background: var(--surface-raised);
+}
+
+.template-gallery-state h3,
+.template-gallery-state p {
+  margin: 0;
+}
+
+.template-gallery-state p {
+  margin-top: 7px;
+}
+
+.template-gallery-state .btn {
+  margin-top: 16px;
+}
+
+.template-gallery-skeleton {
+  min-height: 430px;
+  background: linear-gradient(100deg, var(--surface-control) 35%, var(--surface-raised) 50%, var(--surface-control) 65%);
+  background-size: 200% 100%;
+  animation: template-gallery-loading 1.2s linear infinite;
+}
+
+@keyframes template-gallery-loading {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+@media (max-width: 760px) {
+  .template-gallery-header h2 {
+    font-size: 26px;
+  }
+
+  .template-card {
+    grid-template-columns: 1fr;
+  }
+
+  .template-structure-preview {
+    min-height: 350px;
+  }
+
+  .template-card-copy {
+    padding: 22px;
+  }
+
+  .template-card-requirements ul {
+    grid-template-columns: 1fr;
+  }
+
+  .template-card-copy .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .template-gallery-skeleton {
+    animation: none;
+  }
+}

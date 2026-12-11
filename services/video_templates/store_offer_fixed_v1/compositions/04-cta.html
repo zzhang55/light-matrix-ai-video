@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-composition-variables="[
+    {&quot;id&quot;:&quot;storeName&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;门店名称&quot;,&quot;default&quot;:&quot;松隐推拿&quot;,&quot;maxLength&quot;:12},
+    {&quot;id&quot;:&quot;cityLabel&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;城市标签&quot;,&quot;default&quot;:&quot;杭州 · 社区养生&quot;,&quot;maxLength&quot;:14},
+    {&quot;id&quot;:&quot;projectName&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;项目名称&quot;,&quot;default&quot;:&quot;肩颈推拿热敷&quot;,&quot;maxLength&quot;:12},
+    {&quot;id&quot;:&quot;ctaText&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;预约行动&quot;,&quot;default&quot;:&quot;预约到店&quot;,&quot;maxLength&quot;:10}
+  ]"><head></head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: "PingFang SC";
+          src: local("PingFang SC");
+          font-style: normal;
+          font-weight: 100 900;
+        }
+
+        #scene-cta-root {
+          color: #283d3b;
+          font-family: "PingFang SC", sans-serif;
+        }
+
+        .cta-paper {
+          position: absolute;
+          inset: 0;
+          background:
+            repeating-linear-gradient(0deg, rgba(40, 61, 59, 0.025) 0 1px, transparent 1px 8px),
+            #f4f1de;
+        }
+
+        .cta-ghost {
+          position: absolute;
+          top: -130px;
+          right: -68px;
+          color: rgba(196, 69, 54, 0.13);
+          font-size: 760px;
+          line-height: 1;
+          font-weight: 700;
+          z-index: 1;
+          will-change: transform;
+        }
+
+        .cta-topline {
+          position: absolute;
+          top: 96px;
+          left: 72px;
+          right: 72px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          z-index: 5;
+        }
+
+        .cta-kicker,
+        .cta-counter {
+          font-family: "JetBrains Mono", monospace;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+        }
+
+        .cta-kicker {
+          font-size: 24px;
+        }
+
+        .cta-counter {
+          color: #c44536;
+          font-size: 42px;
+        }
+
+        .cta-ticket {
+          position: absolute;
+          top: 250px;
+          left: 72px;
+          width: 936px;
+          min-height: 1250px;
+          padding: 72px 62px 64px;
+          border: 3px solid #283d3b;
+          border-radius: 20px;
+          background: #edddd4;
+          box-shadow: 10px 12px 0 #283d3b;
+          z-index: 3;
+          transform-origin: 50% 50%;
+          will-change: transform, opacity;
+        }
+
+        .cta-ticket::before,
+        .cta-ticket::after {
+          content: "";
+          position: absolute;
+          top: 610px;
+          width: 52px;
+          height: 52px;
+          border: 3px solid #283d3b;
+          border-radius: 50%;
+          background: #f4f1de;
+        }
+
+        .cta-ticket::before {
+          left: -29px;
+        }
+
+        .cta-ticket::after {
+          right: -29px;
+        }
+
+        .cta-city {
+          display: inline-block;
+          padding: 12px 18px;
+          border: 3px solid #283d3b;
+          border-radius: 999px;
+          background: #f2cc8f;
+          font-size: 26px;
+          font-weight: 700;
+          opacity: 0;
+          will-change: transform, opacity;
+        }
+
+        .cta-store {
+          display: block;
+          margin-top: 48px;
+          max-width: 760px;
+          color: #283d3b;
+          font-size: 94px;
+          line-height: 1.02;
+          font-weight: 700;
+          letter-spacing: -0.05em;
+          opacity: 0;
+          will-change: transform, opacity;
+        }
+
+        .cta-divider {
+          width: 100%;
+          height: 3px;
+          margin: 52px 0 46px;
+          background: #283d3b;
+          transform-origin: 0 50%;
+        }
+
+        .cta-label {
+          margin-bottom: 16px;
+          color: #772e25;
+          font-family: "JetBrains Mono", monospace;
+          font-size: 22px;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+        }
+
+        .cta-project {
+          display: block;
+          max-width: 760px;
+          font-size: 54px;
+          line-height: 1.2;
+          font-weight: 700;
+          opacity: 0;
+          will-change: transform, opacity;
+        }
+
+        .cta-small-copy {
+          margin-top: 30px;
+          max-width: 760px;
+          color: #772e25;
+          font-size: 30px;
+          line-height: 1.4;
+          font-weight: 700;
+          opacity: 0;
+          will-change: transform, opacity;
+        }
+
+        .cta-button-stage {
+          position: absolute;
+          left: 62px;
+          right: 62px;
+          bottom: 70px;
+          height: 180px;
+          display: grid;
+          place-items: center;
+        }
+
+        .cta-burst {
+          position: absolute;
+          width: 520px;
+          height: 130px;
+          border-radius: 999px;
+          background: radial-gradient(ellipse, rgba(196, 69, 54, 0.62) 0%, rgba(196, 69, 54, 0) 70%);
+          opacity: 0;
+          z-index: 1;
+          will-change: transform, opacity;
+        }
+
+        .cta-button {
+          position: relative;
+          width: 100%;
+          height: 132px;
+          display: grid;
+          place-items: center;
+          border: 3px solid #283d3b;
+          border-radius: 20px;
+          background: #c44536;
+          color: #f4f1de;
+          box-shadow: 10px 12px 0 #283d3b;
+          font-size: 50px;
+          font-weight: 700;
+          z-index: 2;
+          transform-origin: 50% 50%;
+          will-change: transform;
+        }
+
+        .cta-footer {
+          position: absolute;
+          left: 72px;
+          right: 72px;
+          bottom: 94px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-family: "JetBrains Mono", monospace;
+          font-size: 22px;
+          font-weight: 700;
+          letter-spacing: 0.1em;
+          z-index: 5;
+        }
+
+        .cta-glow {
+          position: absolute;
+          left: -200px;
+          bottom: -140px;
+          width: 700px;
+          height: 700px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(242, 204, 143, 0.5) 0%, rgba(242, 204, 143, 0) 70%);
+          opacity: 0;
+          z-index: 1;
+          will-change: transform, opacity;
+        }
+      </style>
+
+      <div data-hf-id="hf-n26r" id="scene-cta-root" data-composition-id="scene-cta" data-start="0" data-duration="3.6" data-width="1080" data-height="1920" style="position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#f4f1de;">
+        <div data-hf-id="hf-cbky" class="cta-paper" data-layout-ignore=""></div>
+        <div data-hf-id="hf-snsy" id="scene-cta-glow" class="cta-glow" data-layout-ignore=""></div>
+        <div data-hf-id="hf-0gvj" id="scene-cta-ghost" class="cta-ghost" data-layout-ignore="">养</div>
+
+        <div data-hf-id="hf-peka" class="cta-topline">
+          <div data-hf-id="hf-1omt" class="cta-kicker">APPOINTMENT / END CARD</div>
+          <div data-hf-id="hf-kncc" class="cta-counter">04 / 04</div>
+        </div>
+
+        <div data-hf-id="hf-l4ln" id="scene-cta-ticket" class="cta-ticket">
+          <div data-hf-id="hf-mjtf" id="scene-cta-city" class="cta-city" data-var-text="cityLabel">杭州 · 社区养生</div>
+          <div data-hf-id="hf-xnht" id="scene-cta-store" class="cta-store" data-var-text="storeName">松隐推拿</div>
+          <div data-hf-id="hf-4j0e" id="scene-cta-divider" class="cta-divider" data-layout-ignore=""></div>
+          <div data-hf-id="hf-3mrx" class="cta-label">本店项目</div>
+          <div data-hf-id="hf-0qeu" id="scene-cta-project" class="cta-project" data-var-text="projectName">肩颈推拿热敷</div>
+          <div data-hf-id="hf-45oq" id="scene-cta-small" class="cta-small-copy">先了解服务内容，再预约合适时段。</div>
+
+          <div data-hf-id="hf-4qra" class="cta-button-stage">
+            <div data-hf-id="hf-4q7c" id="scene-cta-burst" class="cta-burst" data-layout-ignore=""></div>
+            <div data-hf-id="hf-fosg" id="scene-cta-button" class="cta-button" data-var-text="ctaText">预约到店</div>
+          </div>
+        </div>
+
+        <div data-hf-id="hf-vbli" class="cta-footer">
+          <span data-hf-id="hf-k31f">00:11.4—00:15.0</span>
+          <span data-hf-id="hf-m5pl">欢迎提前了解</span>
+        </div>
+      </div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        tl.fromTo(
+          "#scene-cta-glow",
+          { opacity: 0, scale: 0.82 },
+          { opacity: 0.34, scale: 1, duration: 0.8, ease: "power2.out" },
+          0.02,
+        );
+        tl.fromTo(
+          "#scene-cta-ticket",
+          { scale: 0.9, opacity: 0, y: 38 },
+          { scale: 1, opacity: 1, y: 0, duration: 0.58, ease: "power3.out" },
+          0.04,
+        );
+        tl.fromTo(
+          "#scene-cta-city",
+          { x: -38, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.36, ease: "power3.out" },
+          0.22,
+        );
+        tl.fromTo(
+          "#scene-cta-store",
+          { y: 42, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" },
+          0.34,
+        );
+        tl.fromTo(
+          "#scene-cta-divider",
+          { scaleX: 0 },
+          { scaleX: 1, duration: 0.46, ease: "power2.out" },
+          0.5,
+        );
+        tl.fromTo(
+          "#scene-cta-project",
+          { x: 44, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.38, ease: "power3.out" },
+          0.62,
+        );
+        tl.fromTo(
+          "#scene-cta-small",
+          { x: 44, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.38, ease: "power3.out" },
+          0.76,
+        );
+        tl.to(
+          "#scene-cta-button",
+          { scale: 0.96, duration: 0.14, ease: "power1.in" },
+          1.14,
+        );
+        tl.to(
+          "#scene-cta-button",
+          { scale: 1, duration: 0.46, ease: "back.out(1.4)" },
+          1.28,
+        );
+        tl.fromTo(
+          "#scene-cta-burst",
+          { scale: 1, opacity: 0 },
+          { scale: 3.2, opacity: 0.44, duration: 0.44, ease: "power2.out" },
+          1.28,
+        );
+        tl.to(
+          "#scene-cta-burst",
+          { opacity: 0, duration: 0.42, ease: "power2.in" },
+          1.72,
+        );
+        tl.fromTo(
+          "#scene-cta-ghost",
+          { x: 24, opacity: 0.7 },
+          { x: 0, opacity: 1, duration: 3.6, ease: "none" },
+          0,
+        );
+
+        window.__timelines["scene-cta"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "duration": 4.4,
+  "assertions": [
+    {"kind": "appearsBy", "selector": "#scene-hot-compress-project", "bySec": 0.7},
+    {"kind": "before", "a": "#scene-hot-compress-stamp", "b": "#scene-hot-compress-selling"},
+    {"kind": "staysInFrame", "selector": ".hot-compress-window"},
+    {"kind": "keepsMoving", "withinSelector": "#scene-hot-compress-root", "maxStaticSec": 1.8}
+  ]
+}

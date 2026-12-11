@@ -1,0 +1,12 @@
+{
+  "name": "light-matrix-ai-video-mvp",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "python3 server.py",
+    "start": "python3 server.py",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build",
+    "check": "python3 -m compileall -q server.py asset_server.py services tools && npm --prefix frontend run build"
+  }
+}

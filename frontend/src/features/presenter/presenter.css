@@ -1,0 +1,331 @@
+.presenter-setting {
+  margin-top: 24px;
+  border-top: 1px solid var(--border-default);
+  border-bottom: 1px solid var(--border-default);
+}
+
+.presenter-summary {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 9px 2px;
+}
+
+.presenter-summary-image,
+.presenter-option-image {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: 8px;
+  background: var(--surface-control);
+}
+
+.presenter-summary-image {
+  width: 36px;
+  height: 36px;
+}
+
+.presenter-summary-image img,
+.presenter-option-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.presenter-summary-copy,
+.presenter-summary-copy small,
+.presenter-summary-copy b {
+  min-width: 0;
+}
+
+.presenter-summary-copy {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.presenter-summary-copy small {
+  flex: 0 0 auto;
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+.presenter-summary-copy b {
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.presenter-change,
+.presenter-feedback button,
+.presenter-status button {
+  min-height: 34px;
+  padding: 7px 10px;
+  color: var(--accent-strong);
+  border: 1px solid var(--border-default);
+  border-radius: 7px;
+  background: var(--surface-raised);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.presenter-change:hover:not(:disabled),
+.presenter-feedback button:hover:not(:disabled),
+.presenter-status button:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--surface-control);
+}
+
+.presenter-change:focus-visible,
+.presenter-feedback button:focus-visible,
+.presenter-status button:focus-visible,
+.presenter-option:has(input:focus-visible) {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.presenter-change:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+.presenter-feedback {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-default);
+  background: var(--surface-control);
+  font-size: 11px;
+}
+
+.presenter-feedback.is-error,
+.presenter-status .is-error {
+  color: var(--status-danger);
+}
+
+.presenter-picker {
+  padding: 18px 2px 16px;
+  border-top: 1px solid var(--border-default);
+}
+
+.presenter-picker fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.presenter-picker fieldset:disabled {
+  opacity: .62;
+}
+
+.presenter-picker fieldset:disabled .presenter-option {
+  cursor: not-allowed;
+}
+
+.presenter-picker legend {
+  margin-bottom: 12px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 720;
+}
+
+.presenter-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 22px;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 66px;
+  padding: 10px;
+  cursor: pointer;
+  border: 1px solid var(--border-default);
+  border-radius: 9px;
+  background: var(--surface-raised);
+}
+
+.presenter-option:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-control);
+}
+
+.presenter-option.is-selected {
+  border-color: var(--border-highlight);
+  background: var(--surface-selected);
+}
+
+.presenter-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.presenter-option-image {
+  width: 42px;
+  height: 42px;
+  font-size: 14px;
+}
+
+.presenter-option-copy,
+.presenter-option-copy b,
+.presenter-option-copy small {
+  display: block;
+  min-width: 0;
+}
+
+.presenter-option-copy b {
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.presenter-option-copy small {
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.presenter-option-check {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  color: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.presenter-option.is-selected .presenter-option-check {
+  color: var(--text-on-accent);
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+}
+
+.presenter-option-none {
+  max-width: 440px;
+}
+
+.presenter-option-group {
+  margin-top: 18px;
+}
+
+.presenter-option-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.presenter-option-heading b {
+  font-size: 11px;
+}
+
+.presenter-option-heading small {
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+.presenter-option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.presenter-empty {
+  margin: 0;
+  padding: 12px;
+  color: var(--text-secondary);
+  border: 1px dashed var(--border-default);
+  border-radius: 8px;
+  background: var(--surface-control);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.presenter-empty a {
+  color: var(--accent-strong);
+  font-weight: 700;
+  text-underline-offset: 2px;
+}
+
+.presenter-status {
+  min-height: 20px;
+  margin-top: 10px;
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+.presenter-status span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.presenter-status button {
+  min-height: 30px;
+  padding: 5px 8px;
+}
+
+@media (max-width: 760px) {
+  .presenter-summary {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    gap: 9px;
+  }
+
+  .presenter-summary-image {
+    width: 34px;
+    height: 34px;
+  }
+
+  .presenter-option-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .presenter-option-none {
+    max-width: none;
+  }
+
+  .presenter-option-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .presenter-feedback,
+  .presenter-status span {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .presenter-feedback button,
+  .presenter-status button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presenter-setting *,
+  .presenter-setting *::before,
+  .presenter-setting *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,68 @@
+data/db.json
+data/benchmarks/*
+data/uploads/*
+data/videos/*
+data/script-reference-audio/*
+data/script-reference-images/*
+!data/benchmarks/.gitkeep
+!data/uploads/.gitkeep
+!data/videos/.gitkeep
+reference_videos/*.mp4
+__pycache__/
+.venv/
+frontend/node_modules/
+frontend/dist/
+tmp/
+.DS_Store
+.env
+.env.*
+!.env.example
+backups/*
+!backups/.gitkeep
+
+# 本地测试产物，不入库
+output/
+reference_videos/
+
+# Public source repositories rebuild frontend assets locally. Do not publish
+# generated bundles, platform-provided image assets, local tools, or desktop shortcuts.
+public/react/
+public/platform-assets/
+tools/ffmpeg/
+*.lnk
+
+# Local runtime state used by the future public demo launcher.
+runtime/
+*.log
+
+# Retained locally for development traceability, but excluded from the curated
+# public portfolio repository.
+演示环境说明.md
+docs/02-版本迭代/
+docs/04-运营与定价/
+docs/05-代码架构治理/
+
+# Local launch packaging and historical/internal material are retained locally,
+# but are outside the public portfolio repository scope.
+AGENTS.md
+OPEN.app/
+QUIT.app/
+OPEN.command
+QUIT.command
+启动演示.cmd
+停止演示.cmd
+配置真实视频.command
+skills/
+docs/99-历史归档/
+docs/archive/
+docs/00-项目总览/项目状态总控.md
+docs/00-项目总览/最小视频生成模块开发文档.md
+docs/01-产品与需求/assets/
+docs/01-产品与需求/团购内容机会驱动的本地生活脚本与成片-P0产品开发方案.md
+docs/03-技术与接口/线上测试开发-*.md
+
+# Template source remains public; rendered reference images and snapshots need
+# separate ownership review before any redistribution.
+services/video_templates/**/assets/
+services/video_templates/**/snapshots/
+services/video_templates/**/.hyperframes/

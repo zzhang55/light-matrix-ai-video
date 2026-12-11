@@ -1,0 +1,58 @@
+.platform-pick-label {
+  display: block;
+  margin: 5px 3px 0;
+  padding: 4px 5px;
+  border-radius: 7px;
+  background: #eff8c0;
+  color: #56651d;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pick-item:has(.platform-pick-label) {
+  position: relative;
+}
+
+.asset-image .platform-avatar,
+.pick-item .platform-avatar {
+  object-fit: cover;
+  object-position: center top;
+  background: #edf0e9;
+}
+
+.asset-unavailable {
+  border-color: #e7c8c1;
+}
+
+.asset-delivery {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 10px;
+}
+
+.asset-delivery.ready {
+  background: #e9f5e4;
+  color: #397337;
+}
+
+.asset-delivery.blocked,
+.platform-pick-label.blocked {
+  background: #fde9e5;
+  color: #a64b3e;
+}
+
+.pick-item.unavailable {
+  opacity: 0.55;
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+.pick-item.unavailable:hover {
+  transform: none;
+}

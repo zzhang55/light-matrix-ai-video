@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-resolution="portrait" data-composition-variables="[
+    {&quot;id&quot;:&quot;storefrontImage&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;门店外观图&quot;,&quot;default&quot;:&quot;assets/default/storefront.png&quot;},
+    {&quot;id&quot;:&quot;massageImage&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;推拿服务图&quot;,&quot;default&quot;:&quot;assets/default/massage.png&quot;},
+    {&quot;id&quot;:&quot;hotCompressImage&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;热敷细节图&quot;,&quot;default&quot;:&quot;assets/default/hot-compress.png&quot;},
+    {&quot;id&quot;:&quot;storeName&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;门店名称&quot;,&quot;default&quot;:&quot;松隐推拿&quot;,&quot;maxLength&quot;:12},
+    {&quot;id&quot;:&quot;cityLabel&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;城市标签&quot;,&quot;default&quot;:&quot;杭州 · 社区养生&quot;,&quot;maxLength&quot;:14},
+    {&quot;id&quot;:&quot;projectName&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;项目名称&quot;,&quot;default&quot;:&quot;肩颈推拿热敷&quot;,&quot;maxLength&quot;:12},
+    {&quot;id&quot;:&quot;sellingPoint&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;项目卖点&quot;,&quot;default&quot;:&quot;先推拿放松，再温热舒缓&quot;,&quot;maxLength&quot;:20},
+    {&quot;id&quot;:&quot;ctaText&quot;,&quot;type&quot;:&quot;string&quot;,&quot;label&quot;:&quot;预约行动&quot;,&quot;default&quot;:&quot;预约到店&quot;,&quot;maxLength&quot;:10}
+  ]">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "PingFang SC";
+        src: local("PingFang SC");
+        font-style: normal;
+        font-weight: 100 900;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        margin: 0;
+        overflow: hidden;
+        background: #f4f1de;
+      }
+
+      body {
+        font-family: "PingFang SC", sans-serif;
+      }
+
+      #main-root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #f4f1de;
+      }
+
+      #main-root > [data-composition-src] {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-b3ke" id="main-root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <div data-hf-id="hf-3b39" id="main-scene-storefront" class="clip" data-composition-id="scene-storefront" data-composition-src="compositions/01-storefront.html" data-variable-values="{&quot;storefrontImage&quot;:&quot;assets/default/storefront.png&quot;,&quot;storeName&quot;:&quot;松隐推拿&quot;,&quot;cityLabel&quot;:&quot;杭州 · 社区养生&quot;}" data-start="0" data-duration="3.4" data-track-index="1" data-width="1080" data-height="1920"></div>
+
+      <div data-hf-id="hf-6oqp" id="main-scene-massage" class="clip" data-composition-id="scene-massage" data-composition-src="compositions/02-massage.html" data-variable-values="{&quot;massageImage&quot;:&quot;assets/default/massage.png&quot;,&quot;sellingPoint&quot;:&quot;先推拿放松，再温热舒缓&quot;}" data-start="3.4" data-duration="3.6" data-track-index="1" data-width="1080" data-height="1920"></div>
+
+      <div data-hf-id="hf-bgpj" id="main-scene-hot-compress" class="clip" data-composition-id="scene-hot-compress" data-composition-src="compositions/03-hot-compress.html" data-variable-values="{&quot;hotCompressImage&quot;:&quot;assets/default/hot-compress.png&quot;,&quot;projectName&quot;:&quot;肩颈推拿热敷&quot;,&quot;sellingPoint&quot;:&quot;先推拿放松，再温热舒缓&quot;}" data-start="7" data-duration="4.4" data-track-index="1" data-width="1080" data-height="1920"></div>
+
+      <div data-hf-id="hf-7mgo" id="main-scene-cta" class="clip" data-composition-id="scene-cta" data-composition-src="compositions/04-cta.html" data-variable-values="{&quot;storeName&quot;:&quot;松隐推拿&quot;,&quot;cityLabel&quot;:&quot;杭州 · 社区养生&quot;,&quot;projectName&quot;:&quot;肩颈推拿热敷&quot;,&quot;ctaText&quot;:&quot;预约到店&quot;}" data-start="11.4" data-duration="3.6" data-track-index="1" data-width="1080" data-height="1920"></div>
+    </div>
+
+    <script>
+      const values = window.__hyperframes.getVariables();
+      const setSceneValues = (id, keys) => {
+        const host = document.getElementById(id);
+        const payload = {};
+        keys.forEach((key) => {
+          payload[key] = values[key];
+        });
+        host.setAttribute("data-variable-values", JSON.stringify(payload));
+      };
+
+      setSceneValues("main-scene-storefront", ["storefrontImage", "storeName", "cityLabel"]);
+      setSceneValues("main-scene-massage", ["massageImage", "sellingPoint"]);
+      setSceneValues("main-scene-hot-compress", ["hotCompressImage", "projectName", "sellingPoint"]);
+      setSceneValues("main-scene-cta", ["storeName", "cityLabel", "projectName", "ctaText"]);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

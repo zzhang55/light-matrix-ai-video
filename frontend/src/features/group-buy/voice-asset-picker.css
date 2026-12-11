@@ -1,0 +1,426 @@
+.voice-picker {
+  --voice-purple: var(--gbw-purple, #6f4e9f);
+  --voice-purple-strong: var(--gbw-purple-strong, #56357f);
+  --voice-purple-soft: var(--gbw-surface-soft, #eee5f7);
+  --voice-ink: var(--gbw-ink, #2c2723);
+  --voice-muted: var(--gbw-muted, #746b64);
+  --voice-line: var(--gbw-line, #ded3c7);
+  --voice-line-strong: var(--gbw-line-strong, #cbbdaf);
+  width: 100%;
+  min-width: 0;
+  color: var(--voice-ink);
+}
+
+.voice-picker *,
+.voice-picker *::before,
+.voice-picker *::after {
+  box-sizing: border-box;
+}
+
+.voice-picker button,
+.voice-picker input {
+  font: inherit;
+}
+
+.voice-picker button:focus-visible,
+.voice-picker input:focus-visible,
+.voice-picker audio:focus-visible {
+  outline: 3px solid rgba(111, 78, 159, .26);
+  outline-offset: 2px;
+}
+
+.voice-picker__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+
+.voice-picker__head > div {
+  min-width: 0;
+}
+
+.voice-picker__head h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.voice-picker__head p {
+  max-width: 68ch;
+  margin: 5px 0 0;
+  color: var(--voice-muted);
+  font-size: 12px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.voice-picker__secondary,
+.voice-picker__empty button,
+.voice-picker__upload-actions button,
+.voice-picker__actions button,
+.voice-picker__rename button {
+  min-height: 40px;
+  padding: 0 12px;
+  color: var(--voice-purple-strong);
+  background: #fff;
+  border: 1px solid #bda9d1;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.voice-picker button:disabled {
+  cursor: not-allowed;
+  opacity: .52;
+}
+
+.voice-picker__upload {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  margin-top: 14px;
+  padding: 18px;
+  background: #f8f3ed;
+  border: 1px solid var(--voice-line);
+  border-radius: 12px;
+}
+
+.voice-picker__upload-intro b,
+.voice-picker__upload-intro span {
+  display: block;
+}
+
+.voice-picker__upload-intro b {
+  font-size: 13px;
+}
+
+.voice-picker__upload-intro span {
+  margin-top: 4px;
+  color: var(--voice-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.voice-picker__upload-fields {
+  display: grid;
+  grid-template-columns: minmax(180px, .8fr) minmax(260px, 1.2fr);
+  gap: 14px;
+  min-width: 0;
+}
+
+.voice-picker__upload-fields > label {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.voice-picker__upload label > span {
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.voice-picker__upload input[type="text"],
+.voice-picker__upload input:not([type]) {
+  width: 100%;
+}
+
+.voice-picker__upload input[type="file"],
+.voice-picker__upload input[name="name"],
+.voice-picker__rename input {
+  min-width: 0;
+  min-height: 42px;
+  padding: 9px 11px;
+  color: var(--voice-ink);
+  background: #fff;
+  border: 1px solid var(--voice-line-strong);
+  border-radius: 9px;
+}
+
+.voice-picker__upload input[type="file"] {
+  padding: 5px 7px;
+  color: var(--voice-muted);
+  font-size: 12px;
+}
+
+.voice-picker__upload input[type="file"]::file-selector-button {
+  min-height: 32px;
+  margin-right: 10px;
+  padding: 0 11px;
+  color: var(--voice-purple-strong);
+  background: var(--voice-purple-soft);
+  border: 0;
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.voice-picker__upload small {
+  color: var(--voice-muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.voice-picker__upload-help {
+  margin-top: -8px;
+}
+
+.voice-picker__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  color: var(--voice-muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.voice-picker__consent input {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.voice-picker__consent span {
+  overflow-wrap: anywhere;
+}
+
+.voice-picker__upload-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--voice-line);
+}
+
+.voice-picker__upload-actions .is-primary,
+.voice-picker__rename .is-primary {
+  color: #fff;
+  background: var(--voice-purple);
+  border-color: var(--voice-purple);
+}
+
+.voice-picker__message {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  margin-top: 11px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.voice-picker__message.is-success {
+  color: #3f7455;
+  background: #e8f2e9;
+}
+
+.voice-picker__message.is-error {
+  color: #9b433f;
+  background: #f8e6e3;
+}
+
+.voice-picker__message button {
+  flex: 0 0 auto;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.voice-picker__loading,
+.voice-picker__empty {
+  min-width: 0;
+  margin-top: 13px;
+  padding: 15px;
+  color: var(--voice-muted);
+  background: #f4eee7;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.voice-picker__empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.voice-picker__empty p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.voice-picker__list {
+  display: grid;
+  gap: 9px;
+  min-width: 0;
+  margin-top: 13px;
+}
+
+.voice-picker__item {
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--voice-line);
+  border-radius: 10px;
+}
+
+.voice-picker__item.is-selected {
+  background: #f6effb;
+  border-color: var(--voice-purple);
+  box-shadow: inset 0 0 0 1px var(--voice-purple);
+}
+
+.voice-picker__item-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  min-width: 0;
+  padding: 9px;
+}
+
+.voice-picker__choice,
+.voice-picker__summary {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: 34px minmax(0, 1fr) 20px;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+  padding: 2px;
+  text-align: left;
+  color: var(--voice-ink);
+  background: transparent;
+  border: 0;
+}
+
+.voice-picker__choice {
+  cursor: pointer;
+}
+
+.voice-picker__summary {
+  grid-template-columns: 34px minmax(0, 1fr);
+}
+
+.voice-picker__icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  color: var(--voice-purple);
+  background: var(--voice-purple-soft);
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.voice-picker__copy,
+.voice-picker__copy b,
+.voice-picker__copy small {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.voice-picker__copy b {
+  font-size: 12px;
+}
+
+.voice-picker__copy small {
+  margin-top: 3px;
+  color: var(--voice-muted);
+  font-size: 10px;
+}
+
+.voice-picker__choice i {
+  color: var(--voice-purple);
+  font-style: normal;
+  font-weight: 800;
+}
+
+.voice-picker__actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.voice-picker__actions button {
+  min-height: 32px;
+  padding-inline: 9px;
+}
+
+.voice-picker__actions .is-danger {
+  color: #9b433f;
+  border-color: #d8aaa5;
+}
+
+.voice-picker__rename {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 7px;
+  min-width: 0;
+  padding: 0 11px 10px;
+}
+
+.voice-picker__item audio {
+  display: block;
+  width: calc(100% - 22px);
+  max-width: 100%;
+  height: 34px;
+  margin: 0 11px 10px;
+}
+
+@media (max-width: 640px) {
+  .voice-picker__head,
+  .voice-picker__empty,
+  .voice-picker__item-main {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .voice-picker__head .voice-picker__secondary,
+  .voice-picker__empty button {
+    width: 100%;
+  }
+
+  .voice-picker__upload {
+    padding: 15px;
+  }
+
+  .voice-picker__upload-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .voice-picker__actions {
+    justify-content: flex-start;
+    padding-inline: 2px;
+  }
+
+  .voice-picker__rename {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-picker *,
+  .voice-picker *::before,
+  .voice-picker *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

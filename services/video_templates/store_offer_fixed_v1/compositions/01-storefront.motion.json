@@ -1,0 +1,9 @@
+{
+  "duration": 3.4,
+  "assertions": [
+    {"kind": "appearsBy", "selector": "#scene-storefront-title", "bySec": 0.6},
+    {"kind": "before", "a": "#scene-storefront-city", "b": "#scene-storefront-title"},
+    {"kind": "staysInFrame", "selector": ".storefront-window"},
+    {"kind": "keepsMoving", "withinSelector": "#scene-storefront-root", "maxStaticSec": 1.4}
+  ]
+}
